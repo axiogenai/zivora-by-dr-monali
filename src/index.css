@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Bagel Fat One", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-script: "Caveat", cursive;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: #f5e6d3;
+    color: #2d2620;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Pure GPU compositor keyframes (zero JS overhead) */
+@keyframes float-idle {
+  0%, 100% {
+    transform: translate3d(0, -7px, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+@keyframes sticker-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-idle {
+  animation: float-idle 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sticker-spin {
+  animation: sticker-spin 28s linear infinite;
+  will-change: transform;
+}
+
+/* Soft natural contact shadow below floating bottle */
+.product-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(35, 25, 18, 0.24) 0%,
+    rgba(35, 25, 18, 0.09) 48%,
+    rgba(35, 25, 18, 0) 76%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-idle,
+  .animate-sticker-spin {
+    animation: none;
+  }
+}
