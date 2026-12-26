@@ -104,9 +104,9 @@ const SceneContent: React.FC<SceneContentProps> = ({
     {/* Oversized playful headline split upper-left & lower-right */}
     <div
       ref={headlineRef}
-      className="pointer-events-none absolute inset-0 flex flex-col justify-center px-[5vw] will-change-transform"
+      className="pointer-events-none absolute inset-0 flex flex-col justify-center pb-24 md:pb-0 px-[5vw] will-change-transform"
     >
-      <div className="relative mx-auto flex h-[68svh] w-full max-w-[1440px] flex-col justify-between md:h-[64svh]">
+      <div className="relative mx-auto flex h-[48svh] w-full max-w-[1440px] flex-col justify-between md:h-[64svh]">
         <div className="flex justify-start pt-4 md:pt-0">
           <h2
             className="font-display hero-intro-word select-none uppercase leading-[0.86] tracking-[-0.02em]"
@@ -175,7 +175,7 @@ const SceneContent: React.FC<SceneContentProps> = ({
 
     {/* Base product inside Scene 1 */}
     {!omitProduct && (
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pb-10 md:pb-0">
         <div
           className="relative flex items-center justify-center"
           style={{
@@ -207,16 +207,16 @@ const SceneContent: React.FC<SceneContentProps> = ({
       </div>
     )}
 
-    {/* Mobile concise subtitle badge */}
-    <div className="pointer-events-none absolute bottom-[17%] left-1/2 z-20 -translate-x-1/2 text-center sm:hidden">
+    {/* Mobile concise subtitle badge — cleanly positioned below the lower headline */}
+    <div className="pointer-events-none absolute bottom-[15%] left-1/2 z-20 w-[90%] -translate-x-1/2 text-center sm:hidden">
       <p
-        className="font-script text-2xl font-bold leading-none"
+        className="font-script text-[1.7rem] font-bold leading-none"
         style={{ color: product.textColor }}
       >
         {product.annotation}
       </p>
       <p
-        className="mt-1 whitespace-nowrap font-body text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75"
+        className="mt-1 whitespace-nowrap font-body text-[10.5px] font-semibold uppercase tracking-[0.13em] opacity-75"
         style={{ color: product.textColor }}
       >
         {product.subtitle} · {product.volume}
@@ -236,7 +236,7 @@ const RevealProductStage: React.FC<{
   zIndex: number;
 }> = ({ product, productRef, shadowRef, zIndex }) => (
   <div
-    className="pointer-events-none absolute inset-0 flex items-center justify-center"
+    className="pointer-events-none absolute inset-0 flex items-center justify-center pb-10 md:pb-0"
     style={{ zIndex }}
   >
     <div

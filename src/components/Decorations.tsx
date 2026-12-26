@@ -248,7 +248,7 @@ export const DecorativeLayer: React.FC<FloatingDecorProps> = ({
     },
     {
       id: 'drop-l',
-      className: 'left-[4.5%] bottom-[15%] h-10 w-8 md:h-12 md:w-10',
+      className: 'left-[6%] bottom-[38%] h-9 w-7 md:left-[4.5%] md:bottom-[15%] md:h-12 md:w-10',
       dirX: -1.3,
       dirY: 0.7,
       rot: -12,
