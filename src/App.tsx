@@ -13,7 +13,7 @@ export function App() {
         {/* Clean editorial collection section after sticky hero releases */}
         <section
           id="collection"
-          className="relative z-10 border-t border-[#E6DDD0] bg-[#FAF6F0] px-[5vw] py-20 md:py-28"
+          className="relative z-10 border-t border-[#E6DDD0] bg-[#FAF6F0] px-5 py-16 md:px-[5vw] md:py-28"
         >
           <div className="mx-auto max-w-[1320px]">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -53,7 +53,7 @@ export function App() {
                       />
                     </div>
 
-                    <div className="my-8 flex h-64 items-center justify-center md:h-72">
+                    <div className="my-6 flex h-56 items-center justify-center sm:h-64 md:my-8 md:h-72">
                       <img
                         src={product.image}
                         alt={product.name}

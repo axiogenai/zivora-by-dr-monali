@@ -52,7 +52,7 @@ export const ScallopedSticker: React.FC<StickerProps> = ({
   return (
     <div
       className="animate-sticker-spin relative select-none"
-      style={{ width: 'clamp(92px, 8.6vw, 124px)', height: 'clamp(92px, 8.6vw, 124px)' }}
+      style={{ width: 'clamp(70px, 8.6vw, 124px)', height: 'clamp(70px, 8.6vw, 124px)' }}
     >
       <svg
         viewBox="0 0 120 120"
@@ -248,7 +248,7 @@ export const DecorativeLayer: React.FC<FloatingDecorProps> = ({
     },
     {
       id: 'drop-l',
-      className: 'left-[6%] bottom-[38%] h-9 w-7 md:left-[4.5%] md:bottom-[15%] md:h-12 md:w-10',
+      className: 'left-[5%] bottom-[29%] hidden h-9 w-7 sm:block md:left-[4.5%] md:bottom-[15%] md:h-12 md:w-10',
       dirX: -1.3,
       dirY: 0.7,
       rot: -12,
@@ -292,7 +292,7 @@ export const DecorativeLayer: React.FC<FloatingDecorProps> = ({
     },
     {
       id: 'blob-r',
-      className: 'right-[12%] bottom-[28%] h-12 w-12',
+      className: 'right-[5%] bottom-[26%] h-9 w-9 md:right-[12%] md:bottom-[28%] md:h-12 md:w-12',
       dirX: 1.15,
       dirY: 0.9,
       rot: 22,

@@ -101,30 +101,87 @@ const SceneContent: React.FC<SceneContentProps> = ({
     {/* Hand-drawn decorative inline SVGs */}
     <DecorativeLayer textColor={product.textColor} accentColor={product.accentColor} />
 
-    {/* Oversized playful headline split upper-left & lower-right */}
+    {/* ============ MOBILE DEDICATED VERTICAL FLEX LAYOUT (< md) ============ */}
+    <div className="pointer-events-none relative z-20 flex h-full w-full flex-col px-5 pb-[88px] pt-[74px] md:hidden">
+      {/* Top headline + sticker row — zero overlap */}
+      <div className="flex w-full items-start justify-between gap-2">
+        <div className="flex flex-col">
+          <h2
+            className="font-display hero-intro-word select-none uppercase leading-[0.88] tracking-[-0.02em]"
+            style={{
+              color: product.textColor,
+              fontSize: 'clamp(2.35rem, 11.4vw, 3.6rem)',
+            }}
+          >
+            {product.topWord}
+          </h2>
+          <h2
+            className="font-display hero-intro-word select-none uppercase leading-[0.88] tracking-[-0.02em]"
+            style={{
+              color: product.accentColor,
+              fontSize: 'clamp(2.35rem, 11.4vw, 3.6rem)',
+            }}
+          >
+            {product.bottomWord}
+          </h2>
+        </div>
+
+        <div className="shrink-0 pt-1">
+          <ScallopedSticker
+            topText={product.stickerTop}
+            bottomText={product.stickerBottom}
+            bgColor={product.bgColor}
+            textColor={product.textColor}
+            accentColor={product.accentColor}
+            uniqueId={`${stickerId}-m`}
+          />
+        </div>
+      </div>
+
+      {/* Flexible open stage for the centered product bottle (exact match with RevealProductStage) */}
+      <div className="min-h-0 flex-1" />
+
+      {/* Crisp product copy & handwritten annotation block */}
+      <div className="flex flex-col items-center pb-2 text-center">
+        <p
+          className="font-script text-[1.75rem] font-bold leading-none"
+          style={{ color: product.textColor }}
+        >
+          {product.annotation}
+        </p>
+        <p
+          className="mt-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80"
+          style={{ color: product.textColor }}
+        >
+          {product.subtitle} · {product.volume}
+        </p>
+      </div>
+    </div>
+
+    {/* ============ DESKTOP EDITORIAL SPLIT LAYOUT (>= md) ============ */}
     <div
       ref={headlineRef}
-      className="pointer-events-none absolute inset-0 flex flex-col justify-center pb-24 md:pb-0 px-[5vw] will-change-transform"
+      className="pointer-events-none absolute inset-0 hidden flex-col justify-center px-[5vw] will-change-transform md:flex"
     >
-      <div className="relative mx-auto flex h-[48svh] w-full max-w-[1440px] flex-col justify-between md:h-[64svh]">
-        <div className="flex justify-start pt-4 md:pt-0">
+      <div className="relative mx-auto flex h-[64svh] w-full max-w-[1440px] flex-col justify-between">
+        <div className="flex justify-start">
           <h2
             className="font-display hero-intro-word select-none uppercase leading-[0.86] tracking-[-0.02em]"
             style={{
               color: product.textColor,
-              fontSize: 'clamp(3.3rem, 11.2vw, 9.6rem)',
+              fontSize: 'clamp(4.4rem, 11.2vw, 9.6rem)',
             }}
           >
             {product.topWord}
           </h2>
         </div>
 
-        <div className="flex justify-end pb-6 md:pb-2">
+        <div className="flex justify-end pb-2">
           <h2
             className="font-display hero-intro-word select-none uppercase leading-[0.86] tracking-[-0.02em]"
             style={{
               color: product.textColor,
-              fontSize: 'clamp(3.3rem, 11.2vw, 9.6rem)',
+              fontSize: 'clamp(4.4rem, 11.2vw, 9.6rem)',
             }}
           >
             {product.bottomWord}
@@ -133,18 +190,18 @@ const SceneContent: React.FC<SceneContentProps> = ({
       </div>
     </div>
 
-    {/* Handwritten annotation + curved arrow */}
+    {/* Handwritten annotation + curved arrow (desktop) */}
     <div
       ref={annotationRef}
-      className="pointer-events-none absolute left-[6%] top-[44%] z-20 hidden max-w-[205px] will-change-transform sm:block md:left-[10%] md:top-[48%]"
+      className="pointer-events-none absolute left-[8%] top-[48%] z-20 hidden max-w-[215px] will-change-transform md:block lg:left-[10%]"
       style={{ color: product.textColor }}
     >
-      <p className="font-script -rotate-6 text-[1.9rem] font-bold leading-none md:text-[2.45rem]">
+      <p className="font-script -rotate-6 text-[2.2rem] font-bold leading-none lg:text-[2.45rem]">
         {product.annotation}
       </p>
       <HandArrow
         color={product.textColor}
-        className="ml-6 -mt-1 w-20 md:w-28"
+        className="ml-6 -mt-1 w-24 lg:w-28"
         delay={isFirst ? 0.5 : 0.08}
       />
       <p
@@ -161,8 +218,8 @@ const SceneContent: React.FC<SceneContentProps> = ({
       </p>
     </div>
 
-    {/* Scalloped circular sticker near upper right of product */}
-    <div className="pointer-events-none absolute right-[7%] top-[16%] z-30 md:right-[19%] md:top-[15%]">
+    {/* Scalloped circular sticker near upper right of product (desktop) */}
+    <div className="pointer-events-none absolute right-[15%] top-[15%] z-30 hidden md:block lg:right-[19%]">
       <ScallopedSticker
         topText={product.stickerTop}
         bottomText={product.stickerBottom}
@@ -173,18 +230,12 @@ const SceneContent: React.FC<SceneContentProps> = ({
       />
     </div>
 
-    {/* Base product inside Scene 1 */}
+    {/* Base product inside Scene 1 — locked inside the exact middle zone on mobile & dead-center on desktop */}
     {!omitProduct && (
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pb-10 md:pb-0">
-        <div
-          className="relative flex items-center justify-center"
-          style={{
-            width: 'min(62svh, 80vw, 560px)',
-            height: 'min(62svh, 80vw, 560px)',
-          }}
-        >
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-5 pb-[148px] pt-[164px] md:p-0">
+        <div className="relative flex h-full max-h-[44svh] w-full max-w-[340px] items-center justify-center md:h-[min(62svh,560px)] md:max-h-none md:w-[min(62svh,560px)] md:max-w-none">
           <div
-            className="product-shadow absolute -bottom-[3%] left-1/2 h-[8%] w-[52%] -translate-x-1/2 rounded-full"
+            className="product-shadow absolute -bottom-[2%] left-1/2 h-[8%] w-[56%] -translate-x-1/2 rounded-full"
             aria-hidden="true"
           />
           <div
@@ -206,22 +257,6 @@ const SceneContent: React.FC<SceneContentProps> = ({
         </div>
       </div>
     )}
-
-    {/* Mobile concise subtitle badge — cleanly positioned below the lower headline */}
-    <div className="pointer-events-none absolute bottom-[15%] left-1/2 z-20 w-[90%] -translate-x-1/2 text-center sm:hidden">
-      <p
-        className="font-script text-[1.7rem] font-bold leading-none"
-        style={{ color: product.textColor }}
-      >
-        {product.annotation}
-      </p>
-      <p
-        className="mt-1 whitespace-nowrap font-body text-[10.5px] font-semibold uppercase tracking-[0.13em] opacity-75"
-        style={{ color: product.textColor }}
-      >
-        {product.subtitle} · {product.volume}
-      </p>
-    </div>
   </div>
 );
 
@@ -236,19 +271,13 @@ const RevealProductStage: React.FC<{
   zIndex: number;
 }> = ({ product, productRef, shadowRef, zIndex }) => (
   <div
-    className="pointer-events-none absolute inset-0 flex items-center justify-center pb-10 md:pb-0"
+    className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[148px] pt-[164px] md:p-0"
     style={{ zIndex }}
   >
-    <div
-      className="relative flex items-center justify-center"
-      style={{
-        width: 'min(62svh, 80vw, 560px)',
-        height: 'min(62svh, 80vw, 560px)',
-      }}
-    >
+    <div className="relative flex h-full max-h-[44svh] w-full max-w-[340px] items-center justify-center md:h-[min(62svh,560px)] md:max-h-none md:w-[min(62svh,560px)] md:max-w-none">
       <div
         ref={shadowRef}
-        className="product-shadow absolute -bottom-[3%] left-1/2 h-[8%] w-[52%] -translate-x-1/2 rounded-full will-change-[opacity,transform]"
+        className="product-shadow absolute -bottom-[2%] left-1/2 h-[8%] w-[56%] -translate-x-1/2 rounded-full will-change-[opacity,transform]"
         style={{ opacity: 0 }}
         aria-hidden="true"
       />
@@ -496,13 +525,22 @@ export const LiquidHero: React.FC = () => {
             revealCtaRef.current.style.transform = `translate3d(0, ${((1 - cp) * 28).toFixed(1)}px, 0)`;
           }
           if (fanLeftRef.current) {
-            fanLeftRef.current.style.transform = `translate3d(${(-tr * 74).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(-tr * 16).toFixed(2)}deg) scale(${lerp(0.7, 0.88, tr).toFixed(3)})`;
+            const mobile = window.innerWidth < 640;
+            const spread = mobile ? 56 : 74;
+            const rot = mobile ? 12 : 16;
+            const endScale = mobile ? 0.78 : 0.88;
+            fanLeftRef.current.style.transform = `translate3d(${(-tr * spread).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(-tr * rot).toFixed(2)}deg) scale(${lerp(0.68, endScale, tr).toFixed(3)})`;
           }
           if (fanRightRef.current) {
-            fanRightRef.current.style.transform = `translate3d(${(tr * 74).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(tr * 16).toFixed(2)}deg) scale(${lerp(0.7, 0.84, tr).toFixed(3)})`;
+            const mobile = window.innerWidth < 640;
+            const spread = mobile ? 56 : 74;
+            const rot = mobile ? 12 : 16;
+            const endScale = mobile ? 0.74 : 0.84;
+            fanRightRef.current.style.transform = `translate3d(${(tr * spread).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(tr * rot).toFixed(2)}deg) scale(${lerp(0.68, endScale, tr).toFixed(3)})`;
           }
           if (fanCenterRef.current) {
-            fanCenterRef.current.style.transform = `translate3d(0, ${(tr * 2).toFixed(2)}%, 0) scale(${lerp(0.9, 1.03, tr).toFixed(3)})`;
+            const mobile = window.innerWidth < 640;
+            fanCenterRef.current.style.transform = `translate3d(0, ${(tr * 2).toFixed(2)}%, 0) scale(${lerp(0.86, mobile ? 0.96 : 1.03, tr).toFixed(3)})`;
           }
 
           // 5) Discrete UI state updates ONLY on boundary crossings
@@ -684,7 +722,7 @@ export const LiquidHero: React.FC = () => {
         {/* Scene 4: Final Collection Fan Reveal */}
         <div
           ref={revealRef}
-          className="absolute inset-0 z-40 flex flex-col items-center justify-between overflow-hidden px-[5vw] py-20 will-change-[opacity] md:py-24"
+          className="absolute inset-0 z-40 flex flex-col items-center justify-between overflow-hidden px-5 pb-[86px] pt-[74px] will-change-[opacity] md:px-[5vw] md:py-24"
           style={{
             backgroundColor: FINAL_REVEAL.bgColor,
             opacity: 0,
@@ -698,23 +736,23 @@ export const LiquidHero: React.FC = () => {
           />
 
           <div ref={revealHeadRef} className="relative z-20 text-center will-change-transform">
-            <p className="font-script text-2xl font-bold text-[#9C7A54] md:text-3xl">
+            <p className="font-script text-xl font-bold text-[#9C7A54] sm:text-2xl md:text-3xl">
               The Complete Trio
             </p>
             <h2
               className="font-display mt-1 uppercase leading-[0.88] tracking-[-0.02em]"
               style={{
                 color: FINAL_REVEAL.textColor,
-                fontSize: 'clamp(2.8rem, 7.6vw, 6.8rem)',
+                fontSize: 'clamp(2.25rem, 7.6vw, 6.8rem)',
               }}
             >
               {FINAL_REVEAL.headline}
             </h2>
           </div>
 
-          {/* Symmetrical 3-product fan arrangement */}
-          <div className="relative z-10 flex w-full max-w-[980px] flex-1 items-center justify-center">
-            <div className="relative h-[44svh] w-[min(44svh,360px)] md:h-[50svh] md:w-[min(50svh,420px)]">
+          {/* Symmetrical 3-product fan arrangement — fits all 3 inside 360px+ phones */}
+          <div className="relative z-10 flex w-full max-w-[980px] flex-1 items-center justify-center py-2">
+            <div className="relative h-[34svh] w-[200px] sm:h-[42svh] sm:w-[300px] md:h-[50svh] md:w-[min(50svh,420px)]">
               <div
                 ref={fanLeftRef}
                 className="absolute inset-0 flex items-center justify-center will-change-transform"
@@ -763,15 +801,15 @@ export const LiquidHero: React.FC = () => {
 
           <div
             ref={revealCtaRef}
-            className="relative z-20 flex flex-col items-center gap-3 text-center will-change-transform"
+            className="relative z-20 flex flex-col items-center gap-2.5 text-center will-change-transform"
             style={{ opacity: 0 }}
           >
-            <p className="max-w-md font-body text-sm font-medium text-[#5A4F44] md:text-[15px]">
+            <p className="max-w-xs font-body text-[13px] font-medium leading-snug text-[#5A4F44] sm:max-w-md sm:text-sm md:text-[15px]">
               {FINAL_REVEAL.subline}
             </p>
             <a
               href="#collection"
-              className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#2D2620] px-7 py-3.5 font-body text-sm font-semibold text-[#FAF6F0] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#433930]"
+              className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#2D2620] px-6 py-3 font-body text-[13px] font-semibold text-[#FAF6F0] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#433930] sm:px-7 sm:py-3.5 sm:text-sm"
             >
               {FINAL_REVEAL.ctaLabel}
               <ArrowRight className="h-4 w-4" />
@@ -780,7 +818,7 @@ export const LiquidHero: React.FC = () => {
         </div>
 
         {/* Minimal Transparent Persistent Navigation Bar */}
-        <header className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-[5vw] py-5 md:py-6">
+        <header className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-[5vw] md:py-6">
           <a
             href="#top"
             className="font-display text-[1.45rem] tracking-tight transition-colors duration-300 md:text-[1.7rem]"
@@ -817,7 +855,7 @@ export const LiquidHero: React.FC = () => {
         </header>
 
         {/* Bottom Chrome Controls */}
-        <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex items-end justify-between px-[5vw] pb-6 md:pb-8">
+        <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex items-end justify-between px-5 pb-[max(18px,env(safe-area-inset-bottom))] md:px-[5vw] md:pb-8">
           <div className="flex items-center gap-2">
             <span
               className="font-body text-sm font-bold tabular-nums transition-colors duration-200 md:text-[15px]"
