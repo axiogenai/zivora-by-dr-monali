@@ -323,11 +323,6 @@ export const LiquidHero: React.FC = () => {
   const hintRef = useRef(true);
   const colRef = useRef(false);
 
-  const reducedMotion = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }, []);
-
   // Preload all cutout images immediately
   useEffect(() => {
     PRODUCTS.forEach((p) => {
@@ -336,9 +331,9 @@ export const LiquidHero: React.FC = () => {
     });
   }, []);
 
-  // Lenis + GSAP ScrollTrigger unified 120fps ticker
+  // Lenis + GSAP ScrollTrigger unified 120fps ticker (runs unconditionally on all devices)
   useEffect(() => {
-    if (reducedMotion || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -574,7 +569,7 @@ export const LiquidHero: React.FC = () => {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, []);
 
   const scrollToProgress = (targetProgress: number) => {
     if (!containerRef.current) return;
@@ -601,64 +596,6 @@ export const LiquidHero: React.FC = () => {
     const p = PRODUCTS[activeIndex];
     return { text: p.textColor, accent: p.accentColor, bg: p.bgColor };
   }, [activeIndex, isCollectionPhase]);
-
-  if (reducedMotion) {
-    const p = PRODUCTS[activeIndex];
-    return (
-      <section
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden px-[5vw] py-6"
-        style={{ backgroundColor: p.bgColor, color: p.textColor }}
-      >
-        <header className="relative z-40 flex items-center justify-between">
-          <a href="#top" className="font-display text-2xl tracking-tight">
-            Dr Monalis
-          </a>
-          <a
-            href="#collection"
-            className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 font-body text-sm font-semibold text-white"
-            style={{ backgroundColor: p.textColor }}
-          >
-            Shop Now <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </header>
-
-        <div className="relative flex flex-1 flex-col items-center justify-center py-8 text-center">
-          <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">
-            {p.topWord} {p.bottomWord}
-          </h1>
-          <img
-            src={p.image}
-            alt={p.name}
-            className="my-6 h-[46svh] max-h-[440px] w-auto object-contain"
-          />
-          <p className="font-body text-sm font-medium opacity-80">
-            {p.subtitle} · {p.volume}
-          </p>
-        </div>
-
-        <div className="relative z-40 flex items-center justify-between">
-          <span className="font-body text-sm font-semibold tabular-nums">
-            {p.indexLabel} / 03
-          </span>
-          <div className="flex items-center gap-3">
-            {PRODUCTS.map((prod, idx) => (
-              <button
-                key={prod.id}
-                type="button"
-                aria-label={`View ${prod.name}`}
-                onClick={() => setActiveIndex(idx)}
-                className="h-6 w-6 rounded-full border-2"
-                style={{
-                  backgroundColor: prod.accentColor,
-                  borderColor: idx === activeIndex ? prod.textColor : 'transparent',
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section

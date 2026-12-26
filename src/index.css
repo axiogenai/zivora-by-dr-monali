@@ -73,10 +73,3 @@
     rgba(35, 25, 18, 0) 76%
   );
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-float-idle,
-  .animate-sticker-spin {
-    animation: none;
-  }
-}
