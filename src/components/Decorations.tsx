@@ -196,7 +196,7 @@ export const DecorativeLayer: React.FC<FloatingDecorProps> = ({
   }> = [
     {
       id: 'star-tl',
-      className: 'left-[3.5%] top-[13%] h-9 w-9 md:h-11 md:w-11',
+      className: 'left-[5%] top-[27%] h-8 w-8 md:left-[3.5%] md:top-[13%] md:h-11 md:w-11',
       dirX: -1.1,
       dirY: -0.9,
       rot: -18,

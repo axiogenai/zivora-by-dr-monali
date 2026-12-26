@@ -105,21 +105,21 @@ const SceneContent: React.FC<SceneContentProps> = ({
     <div className="pointer-events-none relative z-20 flex h-full w-full flex-col px-5 pb-[88px] pt-[74px] md:hidden">
       {/* Top headline + sticker row — zero overlap */}
       <div className="flex w-full items-start justify-between gap-2">
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-1.5">
           <h2
-            className="font-display hero-intro-word select-none uppercase leading-[0.88] tracking-[-0.02em]"
+            className="font-display hero-intro-word select-none uppercase leading-[0.94] tracking-[-0.02em]"
             style={{
               color: product.textColor,
-              fontSize: 'clamp(2.35rem, 11.4vw, 3.6rem)',
+              fontSize: 'clamp(2.25rem, 10.8vw, 3.5rem)',
             }}
           >
             {product.topWord}
           </h2>
           <h2
-            className="font-display hero-intro-word select-none uppercase leading-[0.88] tracking-[-0.02em]"
+            className="font-display hero-intro-word select-none uppercase leading-[0.94] tracking-[-0.02em]"
             style={{
               color: product.accentColor,
-              fontSize: 'clamp(2.35rem, 11.4vw, 3.6rem)',
+              fontSize: 'clamp(2.25rem, 10.8vw, 3.5rem)',
             }}
           >
             {product.bottomWord}
@@ -526,16 +526,16 @@ export const LiquidHero: React.FC = () => {
           }
           if (fanLeftRef.current) {
             const mobile = window.innerWidth < 640;
-            const spread = mobile ? 56 : 74;
-            const rot = mobile ? 12 : 16;
-            const endScale = mobile ? 0.78 : 0.88;
+            const spread = mobile ? 48 : 74;
+            const rot = mobile ? 11 : 16;
+            const endScale = mobile ? 0.76 : 0.88;
             fanLeftRef.current.style.transform = `translate3d(${(-tr * spread).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(-tr * rot).toFixed(2)}deg) scale(${lerp(0.68, endScale, tr).toFixed(3)})`;
           }
           if (fanRightRef.current) {
             const mobile = window.innerWidth < 640;
-            const spread = mobile ? 56 : 74;
-            const rot = mobile ? 12 : 16;
-            const endScale = mobile ? 0.74 : 0.84;
+            const spread = mobile ? 48 : 74;
+            const rot = mobile ? 11 : 16;
+            const endScale = mobile ? 0.72 : 0.84;
             fanRightRef.current.style.transform = `translate3d(${(tr * spread).toFixed(2)}%, ${(tr * 8).toFixed(2)}%, 0) rotate(${(tr * rot).toFixed(2)}deg) scale(${lerp(0.68, endScale, tr).toFixed(3)})`;
           }
           if (fanCenterRef.current) {
