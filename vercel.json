@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/((?!products/|assets/|favicon).*)", "destination": "/index.html" }
+  ]
+}

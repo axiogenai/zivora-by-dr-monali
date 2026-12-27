@@ -14,6 +14,8 @@ export interface ProductSlide {
   annotation: string;
   stickerTop: string;
   stickerBottom: string;
+  priceInr: number;
+  pricePaise: number;
   /** Scroll progress target (0..1) representing the center of its resting scene */
   restProgress: number;
 }
@@ -35,6 +37,8 @@ export const PRODUCTS: ProductSlide[] = [
     annotation: 'Clear & calm!',
     stickerTop: '100% Pure',
     stickerBottom: 'Formulated',
+    priceInr: 799,
+    pricePaise: 79900,
     restProgress: 0.06,
   },
   {
@@ -53,6 +57,8 @@ export const PRODUCTS: ProductSlide[] = [
     annotation: 'Pure comfort!',
     stickerTop: 'Barrier Care',
     stickerBottom: 'Derm Tested',
+    priceInr: 1199,
+    pricePaise: 119900,
     restProgress: 0.43,
   },
   {
@@ -71,6 +77,8 @@ export const PRODUCTS: ProductSlide[] = [
     annotation: 'Rosemary ritual!',
     stickerTop: 'Cold Pressed',
     stickerBottom: 'Botanical',
+    priceInr: 899,
+    pricePaise: 89900,
     restProgress: 0.78,
   },
 ];
